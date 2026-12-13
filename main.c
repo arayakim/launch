@@ -10,5 +10,6 @@ int main(void) {
     print_step(i + 1, steps[i]);
   }
 
+  printf("Final step: %s\n", steps[count - 1]);
   return 0;
 }
