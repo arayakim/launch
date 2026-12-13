@@ -1,6 +1,11 @@
 #include <stdio.h>
 
-int main() {
-  printf("Ready for launch!\n");
+int main(void) {
+  const char *steps[] = {"Fuel the rocket", "Board the crew",
+                         "Start the countdown"};
+  int count = 3;
+  for (int i = 0; i < count; i++) {
+    printf("%d. %s\n", i + 1, steps[i]);
+  }
   return 0;
 }
