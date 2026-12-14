@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "checklist.h"
 
 int main(void) {
@@ -17,5 +18,10 @@ int main(void) {
         print_step(count, buffer);
     }
 
-  return 0;
+    if (count == 0) {
+        printf("No launch steps\n");
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
 }
