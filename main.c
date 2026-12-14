@@ -12,7 +12,18 @@ int main(int argc, char *argv[]) {
         return EXIT_SUCCESS;
     }
 
-    while (fgets(buffer, sizeof(buffer), stdin) != NULL) {
+    FILE *input = stdin;
+
+    if (argc >= 2) {
+        input = fopen(argv[1], "r");
+
+        if (input == NULL) {
+            fprintf(stderr, "Could not open input\n");
+            return EXIT_FAILURE;
+        }
+    }
+
+    while (fgets(buffer, sizeof(buffer), input) != NULL) {
         size_t len = strlen(buffer);
         if (len > 0 && buffer[len - 1] == '\n') {
             buffer[len - 1] = '\0';
@@ -21,6 +32,17 @@ int main(int argc, char *argv[]) {
         count++;
 
         print_step(count, buffer);
+    }
+
+    int read_error = ferror(input);
+
+    if (input != stdin) {
+        fclose(input);
+    }
+
+    if (read_error) {
+        fprintf(stderr, "Could not read input\n");
+        return EXIT_FAILURE;
     }
 
     if (count == 0) {
