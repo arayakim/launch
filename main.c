@@ -18,7 +18,7 @@ int main(int argc, char *argv[]) {
         input = fopen(argv[1], "r");
 
         if (input == NULL) {
-            fprintf(stderr, "Could not open input\n");
+            perror("Opening input");
             return EXIT_FAILURE;
         }
     }
@@ -41,7 +41,7 @@ int main(int argc, char *argv[]) {
     }
 
     if (read_error) {
-        fprintf(stderr, "Could not read input\n");
+        perror("Reading input");
         return EXIT_FAILURE;
     }
 
@@ -54,14 +54,14 @@ int main(int argc, char *argv[]) {
         FILE *report = fopen(argv[2], "w");
 
         if (report == NULL) {
-            fprintf(stderr, "Could not open report\n");
+            perror("Opening report");
             return EXIT_FAILURE;
         }
 
         fprintf(report, "%d steps ready for launch\n", count);
 
         if (fclose(report) == EOF) {
-            fprintf(stderr, "Could not save report\n");
+            perror("Saving report");
             return EXIT_FAILURE;
         }
     }
